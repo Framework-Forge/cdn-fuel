@@ -274,3 +274,38 @@ CreateThread(function()
 	resourceName = "cdn-fuel ("..GetCurrentResourceName()..")"
 	PerformHttpRequest("https://raw.githubusercontent.com"..updatePath.."/master/version", checkVersion, "GET")
 end)
+
+if Config.FuelDebug then
+pr_lib.addCommand('setfuel', {
+    help = 'Ajustar combustivel do veiculo', access = 'admin', restricted = 'group.admin', ace = 'command.setfuel',
+    params = {{ name = 'level', type = 'number' }},
+}, function(source, args)
+    if source > 0 and pr_lib.ace.isPlayerAceAllowed(source, 'command.setfuel') then
+        TriggerClientEvent('cdn-fuel:client:debug:setfuel', source, args)
+    end
+end)
+pr_lib.addCommand('getCachedFuelPrice', {
+    help = 'Consultar preco em cache', access = 'admin', restricted = 'group.admin', ace = 'command.getCachedFuelPrice',
+    params = nil,
+}, function(source, args)
+    if source > 0 and pr_lib.ace.isPlayerAceAllowed(source, 'command.getCachedFuelPrice') then
+        TriggerClientEvent('cdn-fuel:client:debug:getCachedFuelPrice', source, args)
+    end
+end)
+pr_lib.addCommand('getVehNameForBlacklist', {
+    help = 'Consultar modelo do veiculo', access = 'admin', restricted = 'group.admin', ace = 'command.getVehNameForBlacklist',
+    params = nil,
+}, function(source, args)
+    if source > 0 and pr_lib.ace.isPlayerAceAllowed(source, 'command.getVehNameForBlacklist') then
+        TriggerClientEvent('cdn-fuel:client:debug:getVehNameForBlacklist', source, args)
+    end
+end)
+pr_lib.addCommand('getFuel', {
+    help = 'Consultar combustivel para diagnostico', access = 'admin', restricted = 'group.admin', ace = 'command.getFuel',
+    params = nil,
+}, function(source, args)
+    if source > 0 and pr_lib.ace.isPlayerAceAllowed(source, 'command.getFuel') then
+        TriggerClientEvent('cdn-fuel:client:debug:getFuel', source, args)
+    end
+end)
+end

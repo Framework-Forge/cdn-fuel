@@ -23,27 +23,31 @@ local CachedFuelPrice = nil
 
 -- Debug ---
 if Config.FuelDebug then
-	RegisterCommand('setfuel', function(source, args)
-		if args[1] == nil then print("You forgot to put a fuel level!") return end
+	RegisterNetEvent('cdn-fuel:client:debug:setfuel', function(args)
+	    if source ~= 65535 then return end
+		if args.level == nil then print("You forgot to put a fuel level!") return end
 		local vehicle = GetClosestVehicle()
-		SetFuel(vehicle, tonumber(args[1]))
-		Notify(Translate("set_fuel_debug")..' '..args[1]..'L', 'success')
-	end, false)
+		SetFuel(vehicle, tonumber(args.level))
+		Notify(Translate("set_fuel_debug")..' '..args.level..'L', 'success')
+	end)
 	
-	RegisterCommand('getCachedFuelPrice', function()
+	RegisterNetEvent('cdn-fuel:client:debug:getCachedFuelPrice', function(args)
+	    if source ~= 65535 then return end
 		print(CachedFuelPrice)
-	end, false)
+	end)
 
-	RegisterCommand('getVehNameForBlacklist', function()
+	RegisterNetEvent('cdn-fuel:client:debug:getVehNameForBlacklist', function(args)
+	    if source ~= 65535 then return end
 		local veh = GetVehiclePedIsIn(PlayerPedId(), false)
 		if veh ~= 0 then
 			print(string.lower(GetDisplayNameFromVehicleModel(GetEntityModel(veh))))
 		end
-	end, false)
+	end)
 
-	RegisterCommand("getFuel", function ()
+	RegisterNetEvent('cdn-fuel:client:debug:getFuel', function(args)
+	    if source ~= 65535 then return end
 		print(GetFuel(GetVehiclePedIsIn(PlayerPedId(), false)))
-	end, false)
+	end)
 end
 
 -- Functions
